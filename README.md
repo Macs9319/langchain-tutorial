@@ -90,6 +90,7 @@ Optional settings in `.env`:
 | 28 | [`28_migrations.py`](28_migrations.py) | Change tables that already hold data: numbered migrations recorded in the database, transactions, checksums for edited migrations, race-safe upgrades, a migrate step before the copies start, expand-then-contract, and the first feature that needed one (disabling accounts, which signs them out everywhere) | `uv run 28_migrations.py` (no API calls); `--status`, `--upgrade` |
 | 29 | [`29_backups.py`](29_backups.py) | Back up and restore the app's database: why copying a live SQLite file loses data, `VACUUM INTO` and `pg_dump`, checksums, proving each backup by restoring it to a scratch copy, a scheduled backup service in both compose files, restoring without destroying the current data, and what a restore loses (refunds that can be paid twice) | `uv run 29_backups.py` (no API calls); `--backup`, `--list`, `--restore` |
 | 30 | [`30_alerts.py`](30_alerts.py) | Get told when something breaks: facts gathered every minute (an outside `/readyz` probe, error rate, p95, tokens, thumbs-down, waiting refunds, backup age), rules with limits and minimum sample sizes, one message per change instead of one per check, "unknown" when a check can't run, retried delivery to a webhook, a heartbeat for the checker itself, an alerts service in both compose files, and a [`RUNBOOK.md`](RUNBOOK.md) for every alert | `uv run 30_alerts.py` (no API calls); `--check`, `--test-notification` |
+| 31 | [`31_deep_agents.py`](31_deep_agents.py) | Deep Agents for long jobs: `create_deep_agent()` and its built-in toolbox, a virtual filesystem for input and output files, a to-do list for planning, subagents that keep the main context short (and what that really costs), `AGENTS.md` memory and `SKILL.md` skills, file permissions with human approval, and files that outlive a conversation | `uv run 31_deep_agents.py`, or one step: `uv run 31_deep_agents.py 4` |
 
 Run any tutorial without arguments to see its built-in demos. Scripts with
 `--chat` also have an interactive mode; type `quit` to leave it.
@@ -115,6 +116,7 @@ Production
 03 ─────► 17 images and PDFs
 05 + 13 + 18 ─► 24 text-to-SQL (guardrails in the database)
 06 + 10 ─► 19 advanced RAG (hybrid search, rewrite, rerank)
+09 + 13 + 15 ─► 31 Deep Agents (files, subagents, skills)
 
 Capstone
 11 + 12 + 13 + 16 + 19 ─► 20 Pedalwise support app (with tests) ─► 21 deployment (Docker, CI) ─► 26 scaling out (Postgres, load balancer)
@@ -167,6 +169,8 @@ make a handful of calls each. Tutorial 10 makes roughly 50 (8 questions × 3
 variants, plus grading each answer). Tutorials 06, 07, 09 and 10 also call the
 embeddings API once per run to index the three small sample documents.
 Tutorial 26's check makes about 4 model calls; the rest of it is free.
+Tutorial 31 makes about 45 (most in step 4, where five subagents each read
+the policy); run one step with `uv run 31_deep_agents.py 2`.
 Tutorial 25 makes about 650 calls with its defaults (4 models x 18 cases x 3
 runs, on cheap models; about a dollar); `--repeats 1` cuts that to a third.
 Tutorial 24's demo and each `--eval` question make a few calls each (the agent

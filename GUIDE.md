@@ -1,6 +1,6 @@
 # Learning guide
 
-30 tutorials is a lot to start on. This page helps you choose: a route for
+31 tutorials is a lot to start on. This page helps you choose: a route for
 what you want to build, an index of where each topic is taught, and what
 each tutorial needs to run. The [README](README.md) has setup and the full
 table.
@@ -37,7 +37,7 @@ retrieval with hybrid search, query rewriting and re-ranking, measured with
 
 ### Build an agent
 
-**01 → 02 → 03 → 05 → 04 → 07 → 08 → 13**, *then 09, 14, 15, 16, 18*
+**01 → 02 → 03 → 05 → 04 → 07 → 08 → 13**, *then 09, 14, 15, 16, 18, 31*
 
 [05](05_tool_calling.py) is the agent loop by hand, [04](04_conversation_memory.py)
 how a model keeps track of a conversation, [07](07_langgraph_agent.py)
@@ -46,8 +46,9 @@ pauses it for a person's approval, and [13](13_create_agent_middleware.py)
 is the high-level `create_agent` with middleware. The detours add several
 agents ([09](09_multi_agent.py)), MCP tools ([14](14_mcp_tools.py)), memory
 across conversations ([15](15_long_term_memory.py)), surviving failures
-([16](16_reliability.py)) and defending against prompt injection
-([18](18_guardrails.py)).
+([16](16_reliability.py)), defending against prompt injection
+([18](18_guardrails.py)) and long, many-step jobs with Deep Agents
+([31](31_deep_agents.py)): files, subagents, skills and a to-do list.
 
 ### Ship a real app
 
@@ -105,11 +106,12 @@ why that's the place for them.
 | RAG: embeddings, vector search | 06, 19 (hybrid, rewriting, re-ranking) |
 | LangGraph graphs, checkpointers | 07, 08, 09 |
 | Human approval | 08, 13, 20 |
-| Multi-agent | 09 |
+| Multi-agent, subagents | 09, 31 |
 | Evaluation, LLM-as-judge | 10, 22, 25 |
 | Async, streaming events, SSE | 11, 12 |
 | FastAPI | 12, 20 |
 | Middleware (PII, limits, summaries) | 13, 20 |
+| Deep Agents: virtual files, planning, skills, `AGENTS.md` | 31 |
 | MCP | 14 |
 | Retries, fallbacks, rate limits, caching | 16 |
 | Images and PDFs | 17 |
